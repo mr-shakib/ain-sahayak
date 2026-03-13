@@ -1,0 +1,68 @@
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.installed.cfg
+MANIFEST
+
+# ── Virtual environments ───────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+.env.bak
+
+# ── Environment variables (SECRETS) ───────────────────────────────────────────
+.env
+# Keep the example file — it documents required variables without real values
+!.env.example
+
+# ── Poetry ────────────────────────────────────────────────────────────────────
+# Lock file IS committed — it pins exact versions for reproducible installs
+# poetry.lock  ← do NOT ignore this
+
+# ── Testing & coverage ────────────────────────────────────────────────────────
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# ── Data — processed outputs and embeddings (large, regenerable) ──────────────
+data/processed/
+data/raw/
+data/embeddings/
+data/debug_*.json
+
+# ── Source PDFs (large binary files — share via Drive/S3 instead) ─────────────
+*.pdf
+
+# ── IDE & OS ──────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.suo
+*.user
+.DS_Store
+Thumbs.db
+desktop.ini
+.calude/
+
+# ── Logs ──────────────────────────────────────────────────────────────────────
+*.log
+logs/
+
+# ── Docker volumes (if mounted locally) ──────────────────────────────────────
+docker/volumes/
+
+# ── Frontend (added in Phase 7) ───────────────────────────────────────────────
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.env.local
+frontend/.env.production
