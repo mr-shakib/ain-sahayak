@@ -16,6 +16,7 @@ MANIFEST
 venv/
 env/
 .env.bak
+__pypackages__/
 
 # ── Environment variables (SECRETS) ───────────────────────────────────────────
 .env

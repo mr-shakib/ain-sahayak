@@ -2,6 +2,7 @@ from datetime import datetime
 
 import redis.asyncio as aioredis
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from loguru import logger
 from qdrant_client import AsyncQdrantClient
 
@@ -12,6 +13,19 @@ app = FastAPI(
     title="Ain Sahayak",
     description="AI-powered legal assistant for Bangladesh",
     version="0.1.0",
+)
+
+# CORS — allow the frontend origin to call the API.
+# In development: localhost:3000 (Next.js dev server).
+# In production: replace with your actual domain.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+    ],
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
 )
 
 app.include_router(ask.router, prefix="/v1")
